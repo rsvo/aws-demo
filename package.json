@@ -1,0 +1,25 @@
+{
+  "name": "aws-demo-webapp",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Basic Node/Express web app to demo deployment to AWS.",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "nodemon src/server.js"
+  },
+  "keywords": [
+    "aws",
+    "demo",
+    "express",
+    "node"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.21.1"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.0"
+  }
+}

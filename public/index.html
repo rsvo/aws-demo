@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>AWS Demo Web App</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="page">
+      <section class="card">
+        <h1>AWS Demo Web App</h1>
+        <p>This is a minimal Node/Express app you can deploy to AWS.</p>
+        <button id="checkHealth">Check API health</button>
+        <pre id="healthOutput" class="output">Click the button to call /api/health</pre>
+      </section>
+      <footer class="footer">
+        <span>Ready for deployment to AWS (Elastic Beanstalk, ECS, EC2, etc.).</span>
+      </footer>
+    </main>
+    <script>
+      const button = document.getElementById('checkHealth');
+      const output = document.getElementById('healthOutput');
+
+      button.addEventListener('click', async () => {
+        output.textContent = 'Calling /api/health...';
+        try {
+          const res = await fetch('/api/health');
+          const data = await res.json();
+          output.textContent = JSON.stringify(data, null, 2);
+        } catch (err) {
+          output.textContent = 'Request failed: ' + err.message;
+        }
+      });
+    </script>
+  </body>
+</html>
+
