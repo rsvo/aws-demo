@@ -40,24 +40,24 @@ docker-compose up --build
 - `public/styles.css` – simple styling
 - `package.json` – Node project metadata and scripts
 
-## AWS deployment (EC2 with Docker Compose, Amazon Linux 2023)
+## AWS deployment (EC2 with Docker, Amazon Linux 2023)
 
 These steps assume:
 - You have an **EC2 instance running Amazon Linux 2023**
 - You can open a shell on the instance (via EC2 Instance Connect, Session Manager, or another method)
 - This repo is public on GitHub
 
-1. **Ensure security group allows HTTP**
-   - Inbound rule: **HTTP (80)** from `0.0.0.0/0` (for demo).
+1. **Ensure security group allows port 3000**
+   - Inbound rule: **TCP 3000** from `0.0.0.0/0` (for demo).
 
-2. **On the instance shell: update and install Docker, Git, and Docker Compose plugin**
+2. **On the instance shell: update and install Docker and Git**
 
    ```bash
    # Update all packages
    sudo dnf update -y
 
-   # Install Docker engine, Git, and the Docker Compose v2 plugin
-   sudo dnf install -y docker git docker-compose-plugin
+   # Install Docker engine and Git
+   sudo dnf install -y docker git
 
    # Enable and start the Docker service
    sudo systemctl enable docker
@@ -72,25 +72,16 @@ These steps assume:
    cd aws-demo
    ```
 
-4. **Adjust Docker Compose to expose port 80**
-
-   In `docker-compose.yml`, ensure the `ports` section looks like this:
-
-   ```yaml
-   ports:
-     - "80:3000"
-   ```
-
-5. **Start the app with Docker Compose**
+4. **Build and run the container on port 3000**
 
    ```bash
-   docker compose up -d --build
+   docker build -t aws-demo-webapp .
+   docker run -d --name aws-demo-web -p 3000:3000 aws-demo-webapp
    ```
 
-6. **Access the app**
-   - Open `http://<EC2_PUBLIC_IP>` in your browser.
+5. **Access the app**
+   - Open `http://<EC2_PUBLIC_IP>:3000` in your browser.
    - You should see the AWS demo web app UI.
    - Use the **“Check API health”** button to hit `GET /api/health`.
 
-You can extend `docker-compose.yml` to add databases, caches, or other services as part of your AWS demo.
 
